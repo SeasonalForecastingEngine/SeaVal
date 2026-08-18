@@ -19,6 +19,7 @@ This function wraps \code{\link[=tfc_plot]{tfc_plot()}}, but uses a different ma
 The map is part of the package and is the one currently used during GHACOFs at ICPAC.
 }
 \examples{
+library(data.table)
 dt = tfc_from_efc(ecmwf_monthly[month == 11 & lat < 0])
 pp = tfc_gha_plot(dt[year == 2018], expand.y = c(0.5,0.5))
 if(interactive()) plot(pp)

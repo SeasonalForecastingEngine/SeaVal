@@ -19,6 +19,11 @@ Useful links:
 \author{
 \strong{Maintainer}: Claudio Heinrich-Mertsching \email{claudio.heinrich@hotmail.de} (\href{https://orcid.org/0000-0003-3581-6416}{ORCID}) [copyright holder]
 
+Authors:
+\itemize{
+  \item Claudio Heinrich-Mertsching \email{claudio.heinrich@hotmail.de} (\href{https://orcid.org/0000-0003-3581-6416}{ORCID}) [copyright holder]
+}
+
 Other contributors:
 \itemize{
   \item Celine Cunen \email{celine@nr.no} [contributor]

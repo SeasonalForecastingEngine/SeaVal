@@ -29,6 +29,7 @@ It's calculated from leave-one-year-out climatology.
 }
 \examples{
 \donttest{
+library(data.table)
 dt = climatology_threshold_exceedence(chirps_monthly)
 }
 

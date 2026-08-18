@@ -82,6 +82,7 @@ largest \code{dx} for detecting this is 1/n. This shows that you can have very s
 can be arbitrarily hard to detect. An example of a grid that is truely not regular are the three \code{x}-coordinates 0,1,a with a irrational.
 }
 \examples{
+library(data.table)
 dt = data.table(lon = 1:4, lat = rep(1:2,each = 2), some_data = runif(4))
 print(dt)
 attr(dt,'grid')

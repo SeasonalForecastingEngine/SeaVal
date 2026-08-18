@@ -19,6 +19,7 @@ Following the logic of netcdfs, data tables usually have columns specifying coor
 or temporal coordinates, or the lead time of a forecast or the member in an ensemble forecast, etc...
 }
 \examples{
+library(data.table)
 dimvars()
 
 }

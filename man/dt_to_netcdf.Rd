@@ -44,6 +44,7 @@ It allows to store character columns in netcdfs (essentially labelling them as i
 This legend is automatically interpreted when the netcdf is read with \code{\link[=netcdf_to_dt]{netcdf_to_dt()}}, but is also humanly readable.
 }
 \examples{
+library(data.table)
 example_dt = data.table(lon = 1:3, month = 4:6, prec = 7:9)
 file_name = tempfile()
 dt_to_netcdf(dt = example_dt, nc_out = file_name,

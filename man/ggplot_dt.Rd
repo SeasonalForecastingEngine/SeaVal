@@ -77,6 +77,7 @@ By default, the first column that is not recognized as a dimension variable is p
 color scales are selected automatically.
 }
 \examples{
+library(data.table)
 ex_dt = chirps_monthly[lat <0 & month == 12 & year == 2020]
 pp = ggplot_dt(ex_dt)
 if(interactive()) plot(pp)

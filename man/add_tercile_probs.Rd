@@ -26,6 +26,7 @@ or \code{add_tercile_cat} will be run first.
 }
 \examples{
 \donttest{
+library(data.table)
 dt = add_tercile_probs(ecmwf_monthly)
 }
 

@@ -16,6 +16,7 @@ The directory path.
 Auxiliary function to access/set the directory for loading and saving CHIRPS data.
 }
 \examples{
+library(data.table)
 if(interactive()){chirps_dir()}
 
 }

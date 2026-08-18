@@ -29,5 +29,6 @@ By default, climatologies (averages) are calculated for each column that is not
 recognized as dimension variable and does not contain characters.
 }
 \examples{
+library(data.table)
 dt = add_climatology(chirps_monthly)
 }

@@ -17,6 +17,7 @@ This function wraps \code{\link{get_quantiles}} with the fixed quantiles 0.33 an
 }
 \examples{
 \donttest{
+library(data.table)
 # takes a few seconds:
 get_terciles(chirps_monthly)
 }

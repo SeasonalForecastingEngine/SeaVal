@@ -27,9 +27,9 @@ License: GPL (>= 3)
 Encoding: UTF-8
 Depends: 
     R (>= 2.10), 
-    data.table, 
     ggplot2
 Imports: 
+    data.table,
     ggnewscale,
     ggplotify,
     lifecycle,
@@ -40,7 +40,6 @@ Imports:
     scales,
     stringr
 LazyData: true
-RoxygenNote: 7.2.3
 Collate: 
     'auxiliary_functions.R'
     'chirps.R'
@@ -57,3 +56,4 @@ Collate:
     'upscaling.R'
     'utils.R'
 Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.0.0

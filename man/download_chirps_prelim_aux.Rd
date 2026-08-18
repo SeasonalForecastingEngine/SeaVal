@@ -36,6 +36,7 @@ Annoyingly, the grid of UCBS and IRIDL are shifted against each other. Therefore
 In particular, everything will crash if you have never downloaded a non-preliminary file and try to download a preliminary one.
 }
 \examples{
+library(data.table)
 if(interactive()){
 download_chirps_prelim_aux(years = 2023, months = 10)
 }

@@ -26,6 +26,7 @@
 #' @import ncdf4
 #'
 #' @examples
+#' library(data.table)
 #' # filename of example-netcdf file:
 #' fn = system.file("extdata", "example.nc", package="SeaVal")
 #'
@@ -238,6 +239,7 @@ netcdf_to_dt = function(nc, vars = NULL,
 #' @import ncdf4
 #'
 #' @examples
+#' library(data.table)
 #' example_dt = data.table(lon = 1:3, month = 4:6, prec = 7:9)
 #' file_name = tempfile()
 #' dt_to_netcdf(dt = example_dt, nc_out = file_name,

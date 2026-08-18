@@ -46,6 +46,7 @@ tercile_plot(
 Function for plotting terciles
 }
 \examples{
+library(data.table)
 dt = chirps_monthly[month == 12 & lat <0 & year == 2018]
 p = tercile_plot(dt = dt)
 if(interactive()) plot(p)

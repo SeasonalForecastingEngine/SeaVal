@@ -41,5 +41,6 @@ The quantiles are saved in/returned as a list with the following elements:
 }
 \examples{
 \donttest{get_quantiles(chirps_monthly)}
+library(data.table)
 
 }

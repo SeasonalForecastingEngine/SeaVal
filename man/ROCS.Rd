@@ -36,6 +36,7 @@ This score is not proper, but can be used to assess the resolution of a tercile 
 The ROC score requires more datapoints to be robust than e.g. the ignorance or Brier score. Therefore the default is to pool the data in space and only calculate one score per season.
 }
 \examples{
+library(data.table)
 dt = data.table(below = c(0.5,0.3,0),
                 normal = c(0.3,0.3,0.7),
                 above = c(0.2,0.4,0.3),

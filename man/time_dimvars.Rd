@@ -16,6 +16,7 @@ Character vector with column names.
 returns all column names indicating a temporal coordinate.
 }
 \examples{
+library(data.table)
 time_dimvars()
 
 }

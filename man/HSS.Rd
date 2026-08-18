@@ -36,6 +36,7 @@ This score is suitable for tercile category forecasts. The skill score is the di
 for the categories with the highest and lowest probabilities.
 }
 \examples{
+library(data.table)
 dt = data.table(below = c(0.5,0.3,0),
                 normal = c(0.3,0.3,0.7),
                 above = c(0.2,0.4,0.3),

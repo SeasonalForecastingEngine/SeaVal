@@ -14,5 +14,6 @@ This is an auxiliary function used in \code{\link{add_country_names}}, so only t
 by default.
 }
 \examples{
+library(data.table)
 EA_country_names()
 }

@@ -20,6 +20,7 @@ Formula (1a) from Mason&2018 is used in the calculation, corresponding to trapez
 This is mostly an auxiliary function for the ROCS function, but also used in the ROC-diagram function, where the AUC is added to the diagrams.
 }
 \examples{
+library(data.table)
 roc_score_vec(probs = c(0.1,0.6,0.3,0.4),
              obs = c(FALSE,TRUE,TRUE,FALSE))
 }

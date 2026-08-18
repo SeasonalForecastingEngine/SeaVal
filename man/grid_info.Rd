@@ -18,6 +18,7 @@ This function prints out spatial grid information from a data table. If the grid
 \code{\link{set_spatial_grid}} is called first.
 }
 \examples{
+library(data.table)
 
  dt = data.table(lon = runif(10), lat = runif(10))
  grid_info(dt)

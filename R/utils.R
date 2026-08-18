@@ -19,6 +19,7 @@
 #' @return The provided data table with an extra climatology column
 #'
 #' @examples
+#' library(data.table)
 #' dt = add_climatology(chirps_monthly)
 #' @export
 #'
@@ -73,6 +74,7 @@ It is calculated separately for each ',paste(by,collapse = ', ')))
 #' @return The provided data table with an extra column with country names
 #'
 #' @examples
+#' library(data.table)
 #' dt = add_country_names(chirps_monthly)
 #'
 #' @export
@@ -106,6 +108,7 @@ add_country_names = function(dt,regions = EA_country_names())
 #' @return The provided data table with an extra column with country names
 #'
 #' @examples
+#' library(data.table)
 #' dt = add_country(chirps_monthly)
 #'
 #' @export
@@ -129,6 +132,7 @@ add_country = add_country_names
 #'
 #' @examples
 #' \donttest{
+#' library(data.table)
 #' dt = add_tercile_cat(chirps_monthly)
 #' }
 #' @export
@@ -176,6 +180,7 @@ add_tercile_cat = function(dt,
 #'
 #'@examples
 #'\donttest{
+#' library(data.table)
 #' dt = add_tercile_probs(ecmwf_monthly)
 #'}
 #'
@@ -210,6 +215,7 @@ add_tercile_probs = function(dt,f = NULL,by = setdiff(dimvars(dt),'member'),...)
 #'
 #' @examples
 #' \donttest{
+#' library(data.table)
 #' dt = climatology_ens_forecast(chirps_monthly)
 #' }
 #'
@@ -243,6 +249,7 @@ climatology_ens_forecast = function(obs_dt,
 #'
 #' @examples
 #' \donttest{
+#' library(data.table)
 #' dt = climatology_threshold_exceedence(chirps_monthly)
 #' }
 #'
@@ -270,7 +277,7 @@ climatology_threshold_exceedence = function(obs_dt,
 #' Combine two data tables
 #'
 #' @description Function for combining two data tables, e.g. with predictions and observations.
-#' This is a user-friendly wrapper for \code{\link[data.table]{merge}}. It guesses the columns to merge by (the dimension variables
+#' This is a user-friendly wrapper for \code{\link[data.table:merge]{merge}}. It guesses the columns to merge by (the dimension variables
 #' contained in both data tables) and adds some warnings when merges are attempted that are likely not correctly specified by the user.
 #'
 #' @param dt1 first data table
@@ -280,6 +287,7 @@ climatology_threshold_exceedence = function(obs_dt,
 #'@return The merged data table
 #'
 #'@examples
+#' library(data.table)
 #'# merge ECMWF-forecasts and CHIRPS observations:
 #'dt = ecmwf_monthly[month == 11]
 #'setnames(dt,'prec','forecast') # forecasts and observations both have a column 'prec'
@@ -320,6 +328,7 @@ If this is meant to be a dimension variable, use data.table::merge instead. Else
 #' @return data table with two new columns 'month' and 'year', the timecol is deleted.
 #'
 #'@examples
+#' library(data.table)
 #'dt = MSD_to_YM(data.table(time = 0:12))
 #' @export
 #' @importFrom data.table as.data.table
@@ -363,6 +372,7 @@ MSD_to_YM = function(dt,timecol = 'time',origin = '1981-01-01')
 #'@return the data table, restricted to the selected country
 #'
 #'@examples
+#' library(data.table)
 #'# example data:
 #'ex_dt = chirps_monthly[lat < 0 & month == 11 & year == 2020]
 #'dt = restrict_to_country(ex_dt,'Kenya')
@@ -407,6 +417,7 @@ restrict_to_country = function(dt,ct,rectangle = FALSE,tol = 1)
 #'@return the data table, restricted to the selected country
 #'
 #'@examples
+#' library(data.table)
 #'ex_dt = chirps_monthly[lat < 0 & month == 11 & year == 2020]
 #'dt = restrict_to_GHA(ex_dt)
 #'
@@ -443,6 +454,7 @@ restrict_to_confer_region = function(...)
 #'@return A new data table with tercile forecasts
 #'
 #'@examples
+#' library(data.table)
 #'test_dt = ecmwf_monthly[lat < 0 & month == 11]
 #'tfc = tfc_from_efc(test_dt)
 #'

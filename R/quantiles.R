@@ -10,6 +10,7 @@
 #'
 #' @examples
 #' \dontrun{chirps_ver_map_quantiles()}
+#' library(data.table)
 #'
 #' @export
 
@@ -106,6 +107,7 @@ chirps_ver_map_quantiles =function(clim_period = 1991:2020,
 #'
 #' @examples
 #' \donttest{get_quantiles(chirps_monthly)}
+#' library(data.table)
 #'
 #' @export
 
@@ -177,6 +179,7 @@ get_quantiles = function(dt,
 #'
 #' @examples
 #' \donttest{
+#' library(data.table)
 #' # takes a few seconds:
 #' get_terciles(chirps_monthly)
 #' }

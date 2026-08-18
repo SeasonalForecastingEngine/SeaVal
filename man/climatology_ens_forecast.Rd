@@ -20,6 +20,7 @@ This is essentially an auxiliary function for computing skill scores relative to
 }
 \examples{
 \donttest{
+library(data.table)
 dt = climatology_ens_forecast(chirps_monthly)
 }
 

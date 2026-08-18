@@ -37,6 +37,7 @@ should be over many years at a single locations and for discrete time-periods (s
 averaging over different locations, but I keep it like this for now).
 }
 \examples{
+library(data.table)
 dt = data.table(below = c(0.5,0.3,0),
                 normal = c(0.3,0.3,0.7),
                 above = c(0.2,0.4,0.3),

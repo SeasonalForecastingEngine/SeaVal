@@ -9,6 +9,7 @@
 #' @param version,resolution,us Passed to \code{\link{load_chirps}}. Which CHIRPS version do you want to use and on what resolution?
 #'
 #'@examples
+#' library(data.table)
 #'if(interactive()) get_mask('MAM')
 #'
 #' @export

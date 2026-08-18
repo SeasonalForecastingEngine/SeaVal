@@ -32,6 +32,7 @@ for each level.
 }
 \examples{
 \donttest{
+library(data.table)
 dt = add_tercile_cat(chirps_monthly)
 }
 }

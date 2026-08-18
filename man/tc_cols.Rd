@@ -16,6 +16,7 @@ Character vector with column names.
 which column names are interpreted as observed tercile categories
 }
 \examples{
+library(data.table)
 tc_cols()
 
 }

@@ -38,6 +38,7 @@ A data table with the scores
 Derives the MSE of ensemble forecasts stored in long data tables. Can also handle point forecast.
 }
 \examples{
+library(data.table)
 dt = data.table(fc = 1:4,obs = c(4,4,7,7),member = c(1,2,1,2),year = c(1999,1999,2000,2000))
 MSE(dt,f = 'fc')
 }

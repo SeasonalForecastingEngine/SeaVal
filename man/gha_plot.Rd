@@ -20,6 +20,7 @@ This essentially wraps \code{\link{ggplot_dt}}, but uses a different map for bor
 The map is part of the package and is the one currently used during GHACOFs at ICPAC.
 }
 \examples{
+library(data.table)
 dt = chirps_monthly[lon \%between\% c(30,40) & lat < 0 & month == 11 & year == 2020]
 pp = gha_plot(dt)
 if(interactive()) plot(pp)

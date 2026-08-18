@@ -99,6 +99,7 @@ are_all_elements_within_eps = function(x, y, eps) {
 #'
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(lon = 1:4, lat = rep(1:2,each = 2), some_data = runif(4))
 #' print(dt)
 #' attr(dt,'grid')
@@ -295,6 +296,7 @@ set_spatial_grid = function(dt,
 #' @return This function does not return a value; instead, it prints a message to the console
 #'         with the grid information.
 #' @examples
+#' library(data.table)
 #'
 #'  dt = data.table(lon = runif(10), lat = runif(10))
 #'  grid_info(dt)
@@ -334,6 +336,7 @@ grid_info = function(dt){
 #' @return A data table with the completed spatial grid. Has the grid-attribute.
 #'
 #' @examples
+#' library(data.table)
 #'   dt = data.table(lon = c(1, 2, 3), lat = c(1, 2, 3))
 #'   completed_grid = complete_regular_grid(dt)
 #'   print(completed_grid)
