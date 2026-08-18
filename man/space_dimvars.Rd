@@ -16,6 +16,5 @@ Character vector with column names.
 returns all column names indicating a spatial coordinate.
 }
 \examples{
-library(data.table)
 space_dimvars()
 }

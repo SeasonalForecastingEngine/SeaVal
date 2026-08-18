@@ -783,7 +783,6 @@ MBS = function(dt,f = c('below','normal','above'),
 #'@return numeric. The ROC score.
 #'
 #'@examples
-#' library(data.table)
 #'roc_score_vec(probs = c(0.1,0.6,0.3,0.4),
 #'              obs = c(FALSE,TRUE,TRUE,FALSE))
 #' @export
@@ -875,7 +874,6 @@ ROCS = function(dt,f = c('below','normal','above'),
 #'@return A data table with the scores
 #'
 #'@examples
-#' library(data.table)
 #'disc_score_dt(year = 1999:2001,
 #'              obs = c(-1,0,0),
 #'              pB = c(0.5,0.3,0),

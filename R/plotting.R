@@ -87,7 +87,6 @@ modify_dt_map_plotting = function(dt, data_col){
 #' @import ggplot2
 #'
 #' @examples
-#' library(data.table)
 #' ex_dt = chirps_monthly[lat <0 & month == 12 & year == 2020]
 #' pp = ggplot_dt(ex_dt)
 #' if(interactive()) plot(pp)
@@ -368,7 +367,6 @@ ggplot_dt_gha_map = function(...)
 #' (and subsets to the first level if there are several, e.g. to the first year and month (by appearance in `dt`) if `dt` contains data for several years and months).
 #'
 #' @examples
-#' library(data.table)
 #' dt = chirps_monthly[month == 12 & lat <0 & year == 2018]
 #' p = tercile_plot(dt = dt)
 #' if(interactive()) plot(p)
@@ -482,7 +480,6 @@ tercile_plot = function(dt,
 
 #'
 #' @examples
-#' library(data.table)
 #' #dt = tfc_from_efc(ecmwf_monthly[month == 11 & lat < 0])
 #' #pp = tfc_plot(dt[year == 2018])
 #' #if(interactive()) plot(pp)
@@ -673,7 +670,6 @@ tfc_plot = function(dt,
 #' @param ...,expand.x,expand.y,showplot passed to [tfc_plot()].
 #'
 #'@examples
-#' library(data.table)
 #' dt = tfc_from_efc(ecmwf_monthly[month == 11 & lat < 0])
 #' pp = tfc_gha_plot(dt[year == 2018], expand.y = c(0.5,0.5))
 #' if(interactive()) plot(pp)
@@ -717,7 +713,6 @@ tfc_gha_plot = function(...,expand.x = c(-0.5,0.5),expand.y = c(-0.5,2),showplot
 #'
 #' @examples
 #' \donttest{
-#' library(data.table)
 #' # takes some time:
 #' pp = ver_map(chirps_monthly[month == 11],yy = 2018)
 #' if(interactive()) plot(pp)
@@ -864,7 +859,6 @@ ver_map = function(dt,o = obs_cols(dt),yy = dt[,max(year)],
 #'
 #' @examples
 #' \donttest{ # takes a while:
-#' library(data.table)
 #' if(interactive()) ver_map_chirps(mm = 12,yy = 2022)
 #' }
 #'

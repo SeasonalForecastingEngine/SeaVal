@@ -67,7 +67,6 @@ Plots spatial maps of tercile forecasts. Requires a data table with three column
 which sum to 1. For each gridpoint only the highest of the three values is plotted, so there are three colorscales.
 }
 \examples{
-library(data.table)
 #dt = tfc_from_efc(ecmwf_monthly[month == 11 & lat < 0])
 #pp = tfc_plot(dt[year == 2018])
 #if(interactive()) plot(pp)

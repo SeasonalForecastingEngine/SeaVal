@@ -16,7 +16,6 @@ Character vector with column names.
 returns the columns names that are recognized as (ensemble-) forecast values
 }
 \examples{
-library(data.table)
 fc_cols()
 
 }

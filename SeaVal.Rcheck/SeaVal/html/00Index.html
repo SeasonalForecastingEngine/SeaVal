@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head><title>R: Validation of Seasonal Weather Forecasts</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container">
+<h1> Validation of Seasonal Weather Forecasts
+<img class="toplogo" src="../../../doc/html/Rlogo.svg" alt="[R logo]">
+</h1>
+<hr>
+<div style="text-align: center;">
+<a href="../../../doc/html/packages.html"><img class="arrow" src="../../../doc/html/left.jpg" alt="[Up]"></a>
+<a href="../../../doc/html/index.html"><img class="arrow" src="../../../doc/html/up.jpg" alt="[Top]"></a>
+</div><h2>Documentation for package &lsquo;SeaVal&rsquo; version 1.2.0.9000</h2>
+
+<ul><li><a href="../DESCRIPTION" type="text/plain; charset=utf-8">DESCRIPTION file</a></li>
+<li><a href="../NEWS.md">Package NEWS</a></li>
+<li><a href="../README.md">Package README</a></li>
+</ul>
+
+<h2>Help Pages</h2>
+
+
+<table style="width: 100%;">
+<tr><td style="width: 25%;"><a href="add_climatology.html">add_climatology</a></td>
+<td>Add climatology to a data table</td></tr>
+<tr><td style="width: 25%;"><a href="add_country.html">add_country</a></td>
+<td>Same as add_country_names</td></tr>
+<tr><td style="width: 25%;"><a href="add_country_names.html">add_country_names</a></td>
+<td>Add country names to a data table with lon/lat coordinates</td></tr>
+<tr><td style="width: 25%;"><a href="add_tercile_cat.html">add_tercile_cat</a></td>
+<td>Add a tercile-category column to a data table</td></tr>
+<tr><td style="width: 25%;"><a href="add_tercile_probs.html">add_tercile_probs</a></td>
+<td>Add tercile probabilities to ensemble forecasts</td></tr>
+<tr><td style="width: 25%;"><a href="are_all_elements_within_eps.html">are_all_elements_within_eps</a></td>
+<td>Check if all elements of x are within tolerance eps of any element in y</td></tr>
+<tr><td style="width: 25%;"><a href="by_cols_ens_fc_score.html">by_cols_ens_fc_score</a></td>
+<td>Auxiliary function</td></tr>
+<tr><td style="width: 25%;"><a href="by_cols_terc_fc_score.html">by_cols_terc_fc_score</a></td>
+<td>Auxiliary function</td></tr>
+<tr><td style="width: 25%;"><a href="by_cols_terc_fc_score_sp.html">by_cols_terc_fc_score_sp</a></td>
+<td>Auxiliary function</td></tr>
+<tr><td style="width: 25%;"><a href="checks_ens_fc_score.html">checks_ens_fc_score</a></td>
+<td>Auxiliary function for scores of ensemble forecasts.</td></tr>
+<tr><td style="width: 25%;"><a href="checks_terc_fc_score.html">checks_terc_fc_score</a></td>
+<td>Auxiliary function for scores for tercile forecasts.</td></tr>
+<tr><td style="width: 25%;"><a href="chirps_dir.html">chirps_dir</a></td>
+<td>CHIRPS directory</td></tr>
+<tr><td style="width: 25%;"><a href="chirps_monthly.html">chirps_monthly</a></td>
+<td>Monthly mean precipitation</td></tr>
+<tr><td style="width: 25%;"><a href="chirps_ver_map_quantiles.html">chirps_ver_map_quantiles</a></td>
+<td>Calculates and saves the quantiles of CHIRPS data required for verification maps.</td></tr>
+<tr><td style="width: 25%;"><a href="climatology_ens_forecast.html">climatology_ens_forecast</a></td>
+<td>Returns a leave-one-year-out climatology-based ensemble forecast</td></tr>
+<tr><td style="width: 25%;"><a href="climatology_threshold_exceedence.html">climatology_threshold_exceedence</a></td>
+<td>Get climatological prediction for exceedence probabilities.</td></tr>
+<tr><td style="width: 25%;"><a href="combine.html">combine</a></td>
+<td>Combine two data tables</td></tr>
+<tr><td style="width: 25%;"><a href="complete_regular_grid.html">complete_regular_grid</a></td>
+<td>Expand Regular Spatial Grid</td></tr>
+<tr><td style="width: 25%;"><a href="convert_monthly_to_seasonal.html">convert_monthly_to_seasonal</a></td>
+<td>Convert a data table from monthly to seasonal format</td></tr>
+<tr><td style="width: 25%;"><a href="CPA.html">CPA</a></td>
+<td>Coefficients of Predictive Ability</td></tr>
+<tr><td style="width: 25%;"><a href="create_diagram_by_level.html">create_diagram_by_level</a></td>
+<td>Auxiliary function to simplify grouping for diagrams</td></tr>
+<tr><td style="width: 25%;"><a href="CRPS.html">CRPS</a></td>
+<td>Continuous Ranked Probability Score</td></tr>
+<tr><td style="width: 25%;"><a href="CRPSS.html">CRPSS</a></td>
+<td>Continuous Ranked Probability Skill Score</td></tr>
+<tr><td style="width: 25%;"><a href="crps_aux.html">crps_aux</a></td>
+<td>Auxiliary function for calculating crps.</td></tr>
+<tr><td style="width: 25%;"><a href="crps_aux_esc.html">crps_aux_esc</a></td>
+<td>Auxiliary function for calculating crps with ensemble size correction by Ferro et al. 2008.</td></tr>
+<tr><td style="width: 25%;"><a href="data_dir.html">data_dir</a></td>
+<td>Auxiliary function to access and change the directory used to load and save data.</td></tr>
+<tr><td style="width: 25%;"><a href="delete_redundant_files.html">delete_redundant_files</a></td>
+<td>Auxiliary function cleaning out the directories, called at the end of the CHIRPS download.</td></tr>
+<tr><td style="width: 25%;"><a href="dimvars.html">dimvars</a></td>
+<td>Get dimension variables</td></tr>
+<tr><td style="width: 25%;"><a href="disc_score_dt.html">disc_score_dt</a></td>
+<td>Generalized Discrimination score</td></tr>
+<tr><td style="width: 25%;"><a href="DISS.html">DISS</a></td>
+<td>Generalized discrimination score</td></tr>
+<tr><td style="width: 25%;"><a href="download_chirps_monthly.html">download_chirps_monthly</a></td>
+<td>Download monthly CHIRPS-data</td></tr>
+<tr><td style="width: 25%;"><a href="download_chirps_monthly_high.html">download_chirps_monthly_high</a></td>
+<td>Auxiliary function called by download_chirps_monthly</td></tr>
+<tr><td style="width: 25%;"><a href="download_chirps_monthly_low.html">download_chirps_monthly_low</a></td>
+<td>Auxiliary function called by download_chirps_monthly</td></tr>
+<tr><td style="width: 25%;"><a href="download_chirps_prelim_aux.html">download_chirps_prelim_aux</a></td>
+<td>Auxiliary function for downloading the preliminary CHIRPS monthly data</td></tr>
+<tr><td style="width: 25%;"><a href="dt_to_netcdf.html">dt_to_netcdf</a></td>
+<td>Write a netcdf from a long data table</td></tr>
+<tr><td style="width: 25%;"><a href="EA_country_names.html">EA_country_names</a></td>
+<td>Get names of countries in east Africa</td></tr>
+<tr><td style="width: 25%;"><a href="ecmwf_monthly.html">ecmwf_monthly</a></td>
+<td>Monthly mean precipitation forecast example dataset</td></tr>
+<tr><td style="width: 25%;"><a href="EIR.html">EIR</a></td>
+<td>Effective Interest Rate</td></tr>
+<tr><td style="width: 25%;"><a href="fc_cols.html">fc_cols</a></td>
+<td>Forecast column names</td></tr>
+<tr><td style="width: 25%;"><a href="get_mask.html">get_mask</a></td>
+<td>Function to create a mask of dry regions from CHIRPS</td></tr>
+<tr><td style="width: 25%;"><a href="get_quantiles.html">get_quantiles</a></td>
+<td>Calculate quantiles from a data table</td></tr>
+<tr><td style="width: 25%;"><a href="get_terciles.html">get_terciles</a></td>
+<td>get terciles from a data table</td></tr>
+<tr><td style="width: 25%;"><a href="ggplot_dt.html">ggplot_dt</a></td>
+<td>plotting function for spatial data</td></tr>
+<tr><td style="width: 25%;"><a href="gha_plot.html">ggplot_dt_gha_map</a></td>
+<td>Plotting function with different map for Greater Horn of Africa</td></tr>
+<tr><td style="width: 25%;"><a href="gha_plot.html">ggplot_dt_shf</a></td>
+<td>Plotting function with different map for Greater Horn of Africa</td></tr>
+<tr><td style="width: 25%;"><a href="GHA_extent.html">GHA_extent</a></td>
+<td>GHA-bounding-box</td></tr>
+<tr><td style="width: 25%;"><a href="gha_plot.html">gha_plot</a></td>
+<td>Plotting function with different map for Greater Horn of Africa</td></tr>
+<tr><td style="width: 25%;"><a href="grid_info.html">grid_info</a></td>
+<td>Retrieve spatial grid information from a data table</td></tr>
+<tr><td style="width: 25%;"><a href="HS.html">HS</a></td>
+<td>Hit score</td></tr>
+<tr><td style="width: 25%;"><a href="HSS.html">HSS</a></td>
+<td>Hit Skill Score</td></tr>
+<tr><td style="width: 25%;"><a href="IGS.html">IGS</a></td>
+<td>Ignorance Score</td></tr>
+<tr><td style="width: 25%;"><a href="IGSS.html">IGSS</a></td>
+<td>Ignorance Skill score</td></tr>
+<tr><td style="width: 25%;"><a href="indicator_times_value_aux.html">indicator_times_value_aux</a></td>
+<td>Auxiliary function for multiplying two numbers such that 0 x infty is 0. Needed for the ignorance score: 0log(0) should be 0.</td></tr>
+<tr><td style="width: 25%;"><a href="load_chirps.html">load_chirps</a></td>
+<td>Function for loading CHIRPS (monthly) data.</td></tr>
+<tr><td style="width: 25%;"><a href="lt_cols.html">lt_cols</a></td>
+<td>Data table column names that are recognized as leadtime</td></tr>
+<tr><td style="width: 25%;"><a href="MB.html">MB</a></td>
+<td>Multicategory Brier score</td></tr>
+<tr><td style="width: 25%;"><a href="MBS.html">MBS</a></td>
+<td>Multicategory Brier Skill score</td></tr>
+<tr><td style="width: 25%;"><a href="modify_dt_map_plotting.html">modify_dt_map_plotting</a></td>
+<td>Auxiliary function for checking dimensions for map-plotting</td></tr>
+<tr><td style="width: 25%;"><a href="MSD_to_YM.html">MSD_to_YM</a></td>
+<td>Converts time given as 'months since date' (MSD) into years and months (YM)</td></tr>
+<tr><td style="width: 25%;"><a href="MSE.html">MSE</a></td>
+<td>Mean Square Error of ensemble forecasts.</td></tr>
+<tr><td style="width: 25%;"><a href="MSES.html">MSES</a></td>
+<td>Mean Square Error Skill score</td></tr>
+<tr><td style="width: 25%;"><a href="netcdf_to_dt.html">netcdf_to_dt</a></td>
+<td>function for converting netcdfs to long data tables.</td></tr>
+<tr><td style="width: 25%;"><a href="obs_cols.html">obs_cols</a></td>
+<td>Observation column names</td></tr>
+<tr><td style="width: 25%;"><a href="obs_dimvars.html">obs_dimvars</a></td>
+<td>Auxiliary function returning observation dimvars.</td></tr>
+<tr><td style="width: 25%;"><a href="PCC.html">PCC</a></td>
+<td>Pearson Correlation Coefficient</td></tr>
+<tr><td style="width: 25%;"><a href="profit_graph.html">profit_graph</a></td>
+<td>(Accumulative) profit graphs</td></tr>
+<tr><td style="width: 25%;"><a href="REL.html">REL</a></td>
+<td>Reliability score</td></tr>
+<tr><td style="width: 25%;"><a href="rel_diag.html">rel_diag</a></td>
+<td>Reliability Diagrams for tercile forecasts</td></tr>
+<tr><td style="width: 25%;"><a href="rel_diag_vec.html">rel_diag_vec</a></td>
+<td>Reliability diagram from vectors of probabilities and observations</td></tr>
+<tr><td style="width: 25%;"><a href="RES.html">RES</a></td>
+<td>Resolution score</td></tr>
+<tr><td style="width: 25%;"><a href="restrict_to_GHA.html">restrict_to_confer_region</a></td>
+<td>restricts data to the Greater Horn of Africa</td></tr>
+<tr><td style="width: 25%;"><a href="restrict_to_country.html">restrict_to_country</a></td>
+<td>restricts data to a specified country</td></tr>
+<tr><td style="width: 25%;"><a href="restrict_to_GHA.html">restrict_to_GHA</a></td>
+<td>restricts data to the Greater Horn of Africa</td></tr>
+<tr><td style="width: 25%;"><a href="ROCS.html">ROCS</a></td>
+<td>ROC-score/Area Under Curve(AUC)</td></tr>
+<tr><td style="width: 25%;"><a href="ROC_curve.html">ROC_curve</a></td>
+<td>ROC curve for tercile forecasts</td></tr>
+<tr><td style="width: 25%;"><a href="roc_curve_vec.html">roc_curve_vec</a></td>
+<td>ROC curves</td></tr>
+<tr><td style="width: 25%;"><a href="roc_score_vec.html">roc_score_vec</a></td>
+<td>ROC score (AUC)</td></tr>
+<tr><td style="width: 25%;"><a href="round_probs.html">round_probs</a></td>
+<td>auxiliary function for rounding probabilities</td></tr>
+<tr><td style="width: 25%;"><a href="RPS.html">RPS</a></td>
+<td>Ranked Probability score</td></tr>
+<tr><td style="width: 25%;"><a href="RPSS.html">RPSS</a></td>
+<td>Ranked Probability skill score</td></tr>
+<tr><td style="width: 25%;"><a href="run_dimension_check_ens_fc_score.html">run_dimension_check_ens_fc_score</a></td>
+<td>Auxiliary Function</td></tr>
+<tr><td style="width: 25%;"><a href="run_dimension_check_terc_forecast.html">run_dimension_check_terc_forecast</a></td>
+<td>Auxiliary Function</td></tr>
+<tr><td style="width: 25%;"><a href="season_strings_to_int.html">season_strings_to_int</a></td>
+<td>Auxiliary function for decoding season-strings</td></tr>
+<tr><td style="width: 25%;"><a href="set_spatial_grid.html">set_spatial_grid</a></td>
+<td>Set Spatial Grid Attributes to a Data Table</td></tr>
+<tr><td style="width: 25%;"><a href="space_dimvars.html">space_dimvars</a></td>
+<td>Auxiliary function</td></tr>
+<tr><td style="width: 25%;"><a href="SRC.html">SRC</a></td>
+<td>Compute the slope of the reliability curve</td></tr>
+<tr><td style="width: 25%;"><a href="tc_cols.html">tc_cols</a></td>
+<td>Tercile column names</td></tr>
+<tr><td style="width: 25%;"><a href="tendency_diag.html">tendency_diag</a></td>
+<td>Tendency diagram from a data table containing tercile forecasts.</td></tr>
+<tr><td style="width: 25%;"><a href="tercile_plot.html">tercile_plot</a></td>
+<td>Function for plotting terciles</td></tr>
+<tr><td style="width: 25%;"><a href="tfc_from_efc.html">tfc_from_efc</a></td>
+<td>Get tercile probability forecast from ensemble forecasts</td></tr>
+<tr><td style="width: 25%;"><a href="tfc_gha_plot.html">tfc_gha_plot</a></td>
+<td>Plotting function with different map for Greater Horn of Africa</td></tr>
+<tr><td style="width: 25%;"><a href="tfc_plot.html">tfc_plot</a></td>
+<td>plotting function for tercile forecasts</td></tr>
+<tr><td style="width: 25%;"><a href="time_dimvars.html">time_dimvars</a></td>
+<td>Auxiliary function</td></tr>
+<tr><td style="width: 25%;"><a href="upscale_chirps.html">upscale_chirps</a></td>
+<td>Upscales monthly CHIRPS data to a coarser grid</td></tr>
+<tr><td style="width: 25%;"><a href="upscale_regular_lon_lat.html">upscale_regular_lon_lat</a></td>
+<td>Function for matching data between different grids</td></tr>
+<tr><td style="width: 25%;"><a href="ver_map.html">ver_map</a></td>
+<td>Plot a verification map of percentiles</td></tr>
+<tr><td style="width: 25%;"><a href="ver_map_chirps.html">ver_map_chirps</a></td>
+<td>Plot a verification map of percentiles based on precomputed CHIRPS quantiles.</td></tr>
+</table>
+</div></body></html>

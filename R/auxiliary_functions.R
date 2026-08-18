@@ -122,7 +122,6 @@ checks_terc_fc_score = function()
 #'@return A vector of characters with the column names considered dimvars.
 #'
 #'@examples
-#' library(data.table)
 #'dimvars()
 #'
 #'@export
@@ -148,7 +147,6 @@ dimvars = function(dt = NULL)
 #' @return The current data directory as string.
 #'
 #' @examples
-#' library(data.table)
 #' if(interactive()){
 #' data_dir()
 #'}
@@ -247,7 +245,6 @@ Use / on Linux (e.g. /nr/project/stat/CONFER/Data/) and \\ on Windows (e.g. C:\\
 #' @return A character-vector of country names.
 #'
 #' @examples
-#' library(data.table)
 #' EA_country_names()
 #' @export
 
@@ -267,7 +264,6 @@ EA_country_names = function()
 #' @return Character vector with column names.
 #'
 #' @examples
-#' library(data.table)
 #' fc_cols()
 #'
 #' @export
@@ -286,7 +282,6 @@ fc_cols = function(dt = NULL)
 #' Data table column names that are recognized as leadtime
 #' @export
 #' @examples
-#' library(data.table)
 #' lt_cols()
 
 lt_cols = function(){
@@ -302,7 +297,6 @@ lt_cols = function(){
 #' @return Character vector with column names.
 #'
 #' @examples
-#' library(data.table)
 #' obs_cols()
 #'
 #' @export
@@ -327,7 +321,6 @@ obs_cols = function(dt = NULL)
 #' @return Character vector with column names.
 #'
 #' @examples
-#' library(data.table)
 #' tc_cols()
 #'
 #' @export
@@ -354,7 +347,6 @@ tc_cols = function(dt = NULL)
 #' @return Character vector with column names.
 #'
 #' @examples
-#' library(data.table)
 #' obs_dimvars
 #'
 #' @export
@@ -477,7 +469,6 @@ run_dimension_check_terc_forecast = function()
 #' @return Character vector with column names.
 #'
 #' @examples
-#' library(data.table)
 #' space_dimvars()
 #' @export
 space_dimvars = function(dt = NULL)
@@ -499,7 +490,6 @@ space_dimvars = function(dt = NULL)
 #' @return Character vector with column names.
 #'
 #' @examples
-#' library(data.table)
 #' time_dimvars()
 #'
 #' @export

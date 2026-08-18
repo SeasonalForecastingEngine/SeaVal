@@ -21,7 +21,6 @@ Takes a data table with lon/lat coordinates and adds a column
 'country' to it, containing the name of the country, the coordinate belongs to.
 }
 \examples{
-library(data.table)
 dt = add_country_names(chirps_monthly)
 
 }

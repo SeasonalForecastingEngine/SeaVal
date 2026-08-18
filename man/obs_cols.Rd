@@ -16,7 +16,6 @@ Character vector with column names.
 Note that this function guesses column names for observed precip, not observed tercile category.
 }
 \examples{
-library(data.table)
 obs_cols()
 
 }

@@ -160,7 +160,6 @@ profit_graph = function(dt, accumulative = TRUE,
 #' @return vector with rounded probabilities
 #'
 #' @examples
-#' library(data.table)
 #' round_probs(c(0.001,0.7423))
 #' @export
 
@@ -186,7 +185,6 @@ round_probs = function(probs,binwidth = 0.05)
 #' @return A gg object.
 #'
 #' @examples
-#' library(data.table)
 #' discrete_probs = seq(0,1,length.out = 5)
 #' obs = c(FALSE,FALSE,TRUE,TRUE,TRUE)
 #' pp = rel_diag_vec(discrete_probs,obs)
@@ -266,8 +264,8 @@ rel_diag_vec = function(discrete_probs, obs, slope_only = FALSE)
 #'
 #'
 #' @examples
-#' \donttest{
 #' library(data.table)
+#' \donttest{
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -410,7 +408,6 @@ rel_diag = function(dt,
 #' @return a gg object
 #'
 #' @examples
-#' library(data.table)
 #' probs = seq(0,1,length.out = 5)
 #' obs = c(FALSE,FALSE,TRUE,FALSE,TRUE)
 #' pp = roc_curve_vec(probs,obs)

@@ -10,6 +10,5 @@ lt_cols()
 Data table column names that are recognized as leadtime
 }
 \examples{
-library(data.table)
 lt_cols()
 }

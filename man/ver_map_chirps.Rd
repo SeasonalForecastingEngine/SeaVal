@@ -29,7 +29,6 @@ The quantiles should be computed and saved by the function \code{chirps_ver_map_
 }
 \examples{
 \donttest{ # takes a while:
-library(data.table)
 if(interactive()) ver_map_chirps(mm = 12,yy = 2022)
 }
 

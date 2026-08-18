@@ -31,6 +31,5 @@ Calculates and saves the quantiles of CHIRPS data required for verification maps
 }
 \examples{
 \dontrun{chirps_ver_map_quantiles()}
-library(data.table)
 
 }

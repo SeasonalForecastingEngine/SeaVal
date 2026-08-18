@@ -20,7 +20,6 @@ Following a more intuitive naming convention, that is more in-line
 with \code{add_climatology} and \code{add_tercile_cat}.
 }
 \examples{
-library(data.table)
 dt = add_country(chirps_monthly)
 
 }

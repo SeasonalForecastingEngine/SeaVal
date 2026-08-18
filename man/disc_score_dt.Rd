@@ -27,7 +27,6 @@ by variable in the DISS function), for example a single location and month.
 Formula (5a) from Mason&2018 is used in the calculation. Mostly auxiliary function for the DISS function.
 }
 \examples{
-library(data.table)
 disc_score_dt(year = 1999:2001,
              obs = c(-1,0,0),
              pB = c(0.5,0.3,0),

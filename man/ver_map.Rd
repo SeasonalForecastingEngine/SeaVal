@@ -33,7 +33,6 @@ For each location, the map shows whether the observed value was normal, below, o
 }
 \examples{
 \donttest{
-library(data.table)
 # takes some time:
 pp = ver_map(chirps_monthly[month == 11],yy = 2018)
 if(interactive()) plot(pp)

@@ -32,7 +32,6 @@ the derived data table
 The data has to be previously downloaded, see \code{download_chirps_monthly}. The resulting data table contains precip in unit mm/day.
 }
 \examples{
-library(data.table)
 if(interactive()){
 load_chirps()
 }

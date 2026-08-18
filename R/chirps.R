@@ -9,7 +9,6 @@
 #' @return The directory path.
 #'
 #' @examples
-#' library(data.table)
 #' if(interactive()){chirps_dir()}
 #'
 #' @export
@@ -62,7 +61,6 @@ GHA_extent = function()
 #' @return Nothing.
 #'
 #' @examples
-#' library(data.table)
 #' if(interactive()){
 #' download_chirps_monthly(years = 2020, months = 1)
 #' }
@@ -461,7 +459,6 @@ download_chirps_monthly_low = function(update,
 #' @return Nothing.
 #'
 #' @examples
-#' library(data.table)
 #' if(interactive()){
 #' upscale_chirps()
 #' }
@@ -696,7 +693,6 @@ upscale_chirps = function(update = TRUE,
 #' @return the derived data table
 #'
 #' @examples
-#' library(data.table)
 #' if(interactive()){
 #' load_chirps()
 #' }
@@ -835,7 +831,6 @@ I expect the CHIRPS data to be located in a subfolder CHIRPS in that directory."
 #' @return nothing
 #'
 #' @examples
-#' library(data.table)
 #' if(interactive()){
 #' download_chirps_prelim_aux(years = 2023, months = 10)
 #' }

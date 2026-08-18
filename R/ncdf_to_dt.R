@@ -26,7 +26,6 @@
 #' @import ncdf4
 #'
 #' @examples
-#' library(data.table)
 #' # filename of example-netcdf file:
 #' fn = system.file("extdata", "example.nc", package="SeaVal")
 #'

@@ -1,0 +1,2433 @@
+
+R Under development (unstable) (2026-08-15 r90413) -- "Unsuffered Consequences"
+Copyright (C) 2026 The R Foundation for Statistical Computing
+Platform: x86_64-pc-linux-gnu
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> pkgname <- "SeaVal"
+> source(file.path(R.home("share"), "R", "examples-header.R"))
+> options(warn = 1)
+> base::assign(".ExTimings", "SeaVal-Ex.timings", pos = 'CheckExEnv')
+> base::cat("name\tuser\tsystem\telapsed\n", file=base::get(".ExTimings", pos = 'CheckExEnv'))
+> base::assign(".format_ptime",
++ function(x) {
++   if(!is.na(x[4L])) x[1L] <- x[1L] + x[4L]
++   if(!is.na(x[5L])) x[2L] <- x[2L] + x[5L]
++   options(OutDec = '.')
++   format(x[1L:3L], digits = 7L)
++ },
++ pos = 'CheckExEnv')
+> 
+> ### * </HEADER>
+> library('SeaVal')
+Loading required package: ggplot2
+> 
+> base::assign(".oldSearch", base::search(), pos = 'CheckExEnv')
+> base::assign(".old_wd", base::getwd(), pos = 'CheckExEnv')
+> cleanEx()
+> nameEx("CPA")
+> ### * CPA
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: CPA
+> ### Title: Coefficients of Predictive Ability
+> ### Aliases: CPA
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(fc = 1:4,obs = c(4,4,7,7),member = c(1,2,1,2),year = c(1999,1999,2000,2000))
+> CPA(dt,f = 'fc')
+     cpa
+   <num>
+1:     1
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("CPA", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("CRPS")
+> ### * CRPS
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: CRPS
+> ### Title: Continuous Ranked Probability Score
+> ### Aliases: CRPS
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(fc = 1:4,obs = c(4,4,7,7),member = c(1,2,1,2),year = c(1999,1999,2000,2000))
+> CRPS(dt,f = 'fc')
+    CRPS
+   <num>
+1:  2.75
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("CRPS", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("CRPSS")
+> ### * CRPSS
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: CRPSS
+> ### Title: Continuous Ranked Probability Skill Score
+> ### Aliases: CRPSS
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(fc = 1:4,obs = c(4,4,7,7),member = c(1,2,1,2),year = c(1999,1999,2000,2000))
+> CRPSS(dt,f = 'fc')
+    CRPS clim_CRPS      CRPSS
+   <num>     <num>      <num>
+1:  2.75         3 0.08333333
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("CRPSS", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("DISS")
+> ### * DISS
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: DISS
+> ### Title: Generalized discrimination score
+> ### Aliases: DISS
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 year = 1:3)
+> print(dt)
+   below normal above tc_cat  year
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> DISS(dt)
+     DIS
+   <num>
+1:     1
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("DISS", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("EA_country_names")
+> ### * EA_country_names
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: EA_country_names
+> ### Title: Get names of countries in east Africa
+> ### Aliases: EA_country_names
+> 
+> ### ** Examples
+> 
+> EA_country_names()
+ [1] "Burundi"            "Djibouti"           "Eritrea"           
+ [4] "Ethiopia"           "Kenya"              "Rwanda"            
+ [7] "Somalia"            "Somalia:Somaliland" "South Sudan"       
+[10] "Sudan"              "Tanzania"           "Uganda"            
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("EA_country_names", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("EIR")
+> ### * EIR
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: EIR
+> ### Title: Effective Interest Rate
+> ### Aliases: EIR
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 lon = 1:3)
+> print(dt)
+   below normal above tc_cat   lon
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> EIR(dt)
+     lon   EIR
+   <int> <num>
+1:     1   0.5
+2:     2  -0.1
+3:     3   1.1
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("EIR", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("GHA_extent")
+> ### * GHA_extent
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: GHA_extent
+> ### Title: GHA-bounding-box
+> ### Aliases: GHA_extent
+> 
+> ### ** Examples
+> 
+> GHA_extent()
+[1]  21.5  51.5 -12.0  22.5
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("GHA_extent", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("HS")
+> ### * HS
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: HS
+> ### Title: Hit score
+> ### Aliases: HS
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 lon = 1:3)
+> print(dt)
+   below normal above tc_cat   lon
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> HS(dt)
+     lon HS_max HS_min HS_mid
+   <int>  <num>  <num>  <num>
+1:     1      1      0      0
+2:     2      0      0      1
+3:     3      1      0      0
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("HS", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("HSS")
+> ### * HSS
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: HSS
+> ### Title: Hit Skill Score
+> ### Aliases: HSS
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 year = 1999:2001)
+> print(dt)
+   below normal above tc_cat  year
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1  1999
+2:   0.3    0.3   0.4      0  2000
+3:   0.0    0.7   0.3      0  2001
+> HSS(dt)
+         HSS
+       <num>
+1: 0.6666667
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("HSS", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("IGS")
+> ### * IGS
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: IGS
+> ### Title: Ignorance Score
+> ### Aliases: IGS
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 lon = 1:3)
+> print(dt)
+   below normal above tc_cat   lon
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> IGS(dt)
+     lon       IGS
+   <int>     <num>
+1:     1 1.0000000
+2:     2 1.7369656
+3:     3 0.5145732
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("IGS", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("IGSS")
+> ### * IGSS
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: IGSS
+> ### Title: Ignorance Skill score
+> ### Aliases: IGSS
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 lon = 1:3)
+> print(dt)
+   below normal above tc_cat   lon
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> IGSS(dt)
+     lon        IGSS
+   <int>       <num>
+1:     1  0.36907025
+2:     2 -0.09590327
+3:     3  0.67534047
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("IGSS", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("MB")
+> ### * MB
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: MB
+> ### Title: Multicategory Brier score
+> ### Aliases: MB
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 lon = 1:3)
+> print(dt)
+   below normal above tc_cat   lon
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> MB(dt)
+     lon    MB
+   <int> <num>
+1:     1  0.38
+2:     2  0.74
+3:     3  0.18
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("MB", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("MBS")
+> ### * MBS
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: MBS
+> ### Title: Multicategory Brier Skill score
+> ### Aliases: MBS
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 lon = 1:3)
+> print(dt)
+   below normal above tc_cat   lon
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> MBS(dt)
+     lon   MBS
+   <int> <num>
+1:     1  0.43
+2:     2 -0.11
+3:     3  0.73
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("MBS", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("MSD_to_YM")
+> ### * MSD_to_YM
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: MSD_to_YM
+> ### Title: Converts time given as 'months since date' (MSD) into years and
+> ###   months (YM)
+> ### Aliases: MSD_to_YM
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = MSD_to_YM(data.table(time = 0:12))
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("MSD_to_YM", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("MSE")
+> ### * MSE
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: MSE
+> ### Title: Mean Square Error of ensemble forecasts.
+> ### Aliases: MSE
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(fc = 1:4,obs = c(4,4,7,7),member = c(1,2,1,2),year = c(1999,1999,2000,2000))
+> MSE(dt,f = 'fc')
+     MSE
+   <num>
+1:  9.25
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("MSE", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("MSES")
+> ### * MSES
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: MSES
+> ### Title: Mean Square Error Skill score
+> ### Aliases: MSES
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(fc = 1:4,obs = c(4,4,7,7),member = c(1,2,1,2),year = c(1999,1999,2000,2000))
+> MSES(dt,f = 'fc')
+     MSE clim_MSE        MSES
+   <num>    <num>       <num>
+1:  9.25        9 -0.02777778
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("MSES", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("PCC")
+> ### * PCC
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: PCC
+> ### Title: Pearson Correlation Coefficient
+> ### Aliases: PCC
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(fc = 1:4,obs = c(4,4,7,7),member = c(1,2,1,2),year = c(1999,1999,2000,2000))
+> PCC(dt,f = 'fc')
+     rho
+   <num>
+1:     1
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("PCC", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("REL")
+> ### * REL
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: REL
+> ### Title: Reliability score
+> ### Aliases: REL
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 year = 1:3)
+> print(dt)
+   below normal above tc_cat  year
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> REL(dt)
+          bsB        bsN       bsA        bs  igsB  igsN  igsA   igs
+        <num>      <num>     <num>     <num> <num> <num> <num> <num>
+1: 0.05291717 0.03062325 0.2695872 0.3531276   NaN   NaN   NaN   NaN
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("REL", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("RES")
+> ### * RES
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: RES
+> ### Title: Resolution score
+> ### Aliases: RES
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 year = 1:3)
+> print(dt)
+   below normal above tc_cat  year
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> RES(dt)
+         bsB        bsN   bsA        bs  igsB  igsN  igsA   igs
+       <num>      <num> <num>     <num> <num> <num> <num> <num>
+1: 0.2222222 0.05555556     0 0.2777778   NaN   NaN   NaN   NaN
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("RES", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("ROCS")
+> ### * ROCS
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: ROCS
+> ### Title: ROC-score/Area Under Curve(AUC)
+> ### Aliases: ROCS
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 lon = 1:3)
+> print(dt)
+   below normal above tc_cat   lon
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> ROCS(dt)
+   ROC_above ROC_normal ROC_below
+       <num>      <num>     <num>
+1:       NaN       0.75         1
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("ROCS", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("ROC_curve")
+> ### * ROC_curve
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: ROC_curve
+> ### Title: ROC curve for tercile forecasts
+> ### Aliases: ROC_curve
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 lon = 1:3)
+> print(dt)
+   below normal above tc_cat   lon
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> pp = ROC_curve(dt)
+> if(interactive()) plot(pp)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("ROC_curve", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("RPS")
+> ### * RPS
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: RPS
+> ### Title: Ranked Probability score
+> ### Aliases: RPS
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 year = 1:3)
+> print(dt)
+   below normal above tc_cat  year
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> RPS(dt)
+     RPS
+   <num>
+1:  0.21
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("RPS", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("add_climatology")
+> ### * add_climatology
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: add_climatology
+> ### Title: Add climatology to a data table
+> ### Aliases: add_climatology
+> 
+> ### ** Examples
+> 
+> dt = add_climatology(chirps_monthly)
+The climatology is based on the years 1991-2020.
+
+It is calculated separately for each lat, lon, month
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("add_climatology", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("add_country")
+> ### * add_country
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: add_country
+> ### Title: Same as add_country_names
+> ### Aliases: add_country
+> 
+> ### ** Examples
+> 
+> dt = add_country(chirps_monthly)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("add_country", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("add_country_names")
+> ### * add_country_names
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: add_country_names
+> ### Title: Add country names to a data table with lon/lat coordinates
+> ### Aliases: add_country_names
+> 
+> ### ** Examples
+> 
+> dt = add_country_names(chirps_monthly)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("add_country_names", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("add_tercile_cat")
+> ### * add_tercile_cat
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: add_tercile_cat
+> ### Title: Add a tercile-category column to a data table
+> ### Aliases: add_tercile_cat
+> 
+> ### ** Examples
+> 
+> ## No test: 
+> dt = add_tercile_cat(chirps_monthly)
+> ## End(No test)
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("add_tercile_cat", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("add_tercile_probs")
+> ### * add_tercile_probs
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: add_tercile_probs
+> ### Title: Add tercile probabilities to ensemble forecasts
+> ### Aliases: add_tercile_probs
+> 
+> ### ** Examples
+> 
+> ## No test: 
+> dt = add_tercile_probs(ecmwf_monthly)
+> ## End(No test)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("add_tercile_probs", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("chirps_dir")
+> ### * chirps_dir
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: chirps_dir
+> ### Title: CHIRPS directory
+> ### Aliases: chirps_dir
+> 
+> ### ** Examples
+> 
+> if(interactive()){chirps_dir()}
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("chirps_dir", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("chirps_ver_map_quantiles")
+> ### * chirps_ver_map_quantiles
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: chirps_ver_map_quantiles
+> ### Title: Calculates and saves the quantiles of CHIRPS data required for
+> ###   verification maps.
+> ### Aliases: chirps_ver_map_quantiles
+> 
+> ### ** Examples
+> 
+> ## Not run: chirps_ver_map_quantiles()
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("chirps_ver_map_quantiles", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("climatology_ens_forecast")
+> ### * climatology_ens_forecast
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: climatology_ens_forecast
+> ### Title: Returns a leave-one-year-out climatology-based ensemble forecast
+> ### Aliases: climatology_ens_forecast
+> 
+> ### ** Examples
+> 
+> ## No test: 
+> dt = climatology_ens_forecast(chirps_monthly)
+> ## End(No test)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("climatology_ens_forecast", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("climatology_threshold_exceedence")
+> ### * climatology_threshold_exceedence
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: climatology_threshold_exceedence
+> ### Title: Get climatological prediction for exceedence probabilities.
+> ### Aliases: climatology_threshold_exceedence
+> 
+> ### ** Examples
+> 
+> ## No test: 
+> dt = climatology_threshold_exceedence(chirps_monthly)
+> ## End(No test)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("climatology_threshold_exceedence", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("combine")
+> ### * combine
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: combine
+> ### Title: Combine two data tables
+> ### Aliases: combine
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> # merge ECMWF-forecasts and CHIRPS observations:
+> dt = ecmwf_monthly[month == 11]
+> setnames(dt,'prec','forecast') # forecasts and observations both have a column 'prec'
+> dt_new = combine(dt,chirps_monthly)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("combine", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("complete_regular_grid")
+> ### * complete_regular_grid
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: complete_regular_grid
+> ### Title: Expand Regular Spatial Grid
+> ### Aliases: complete_regular_grid
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+>   dt = data.table(lon = c(1, 2, 3), lat = c(1, 2, 3))
+>   completed_grid = complete_regular_grid(dt)
+>   print(completed_grid)
+     lon   lat
+   <num> <num>
+1:     1     1
+2:     2     1
+3:     3     1
+4:     1     2
+5:     2     2
+6:     3     2
+7:     1     3
+8:     2     3
+9:     3     3
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("complete_regular_grid", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("convert_monthly_to_seasonal")
+> ### * convert_monthly_to_seasonal
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: convert_monthly_to_seasonal
+> ### Title: Convert a data table from monthly to seasonal format
+> ### Aliases: convert_monthly_to_seasonal
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> ## No test: 
+> # returns empty data table, because the example data does not contain data for a full season:
+> dt = convert_monthly_to_seasonal(chirps_monthly)
+Warning in convert_monthly_to_seasonal(chirps_monthly) :
+  The data contains tercile categories.
+I cannot derive seasonal tercile categories from monthly ones.
+Please derive tercile categories AFTER converting to seasonal values.
+The data in the following columns is aggregated:
+prec
+> 
+> # remove terc_cat first to avoid the warning,
+> # and set season to the months we actually have data for:
+> dt2 = convert_monthly_to_seasonal(copy(chirps_monthly)[,terc_cat := NULL], seasons = c('ND'))
+The data in the following columns is aggregated:
+prec
+> print(dt2)
+          lat   lon  year   prec season
+        <num> <num> <int>  <num> <char>
+     1: -12.0  22.0  1991 434.07     ND
+     2: -11.5  22.0  1991 457.02     ND
+     3: -11.0  22.0  1991 433.02     ND
+     4: -10.5  22.0  1991 375.12     ND
+     5: -10.0  22.0  1991 413.67     ND
+    ---                                
+104516:  21.0  51.5  2020   7.20     ND
+104517:  21.5  51.5  2020   8.01     ND
+104518:  22.0  51.5  2020   9.27     ND
+104519:  22.5  51.5  2020   7.41     ND
+104520:  23.0  51.5  2020   5.64     ND
+> 
+> # season OND, get monthly averages rather than sums, and force the function to derive values
+> # even though we do not have October-data:
+> dt3 = convert_monthly_to_seasonal(chirps_monthly,
++                                   seasons = c('OND'),
++                                   FUN = mean,
++                                   only_complete_seasons = FALSE)
+Warning in convert_monthly_to_seasonal(chirps_monthly, seasons = c("OND"),  :
+  The data contains tercile categories.
+I cannot derive seasonal tercile categories from monthly ones.
+Please derive tercile categories AFTER converting to seasonal values.
+The data in the following columns is aggregated:
+prec
+> print(dt3)
+          lat   lon  year    prec season
+        <num> <num> <int>   <num> <char>
+     1: -12.0  22.0  1991 217.035    OND
+     2: -11.5  22.0  1991 228.510    OND
+     3: -11.0  22.0  1991 216.510    OND
+     4: -10.5  22.0  1991 187.560    OND
+     5: -10.0  22.0  1991 206.835    OND
+    ---                                 
+104516:  21.0  51.5  2020   3.600    OND
+104517:  21.5  51.5  2020   4.005    OND
+104518:  22.0  51.5  2020   4.635    OND
+104519:  22.5  51.5  2020   3.705    OND
+104520:  23.0  51.5  2020   2.820    OND
+> ## End(No test)
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("convert_monthly_to_seasonal", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("data_dir")
+> ### * data_dir
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: data_dir
+> ### Title: Auxiliary function to access and change the directory used to
+> ###   load and save data.
+> ### Aliases: data_dir
+> 
+> ### ** Examples
+> 
+> if(interactive()){
++ data_dir()
++ }
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("data_dir", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("dimvars")
+> ### * dimvars
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: dimvars
+> ### Title: Get dimension variables
+> ### Aliases: dimvars
+> 
+> ### ** Examples
+> 
+> dimvars()
+ [1] "Lat"       "Lon"       "T"         "X"         "Y"         "lat"      
+ [7] "lead_time" "lon"       "member"    "month"     "nwp"       "season"   
+[13] "system"    "time"      "year"     
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("dimvars", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("disc_score_dt")
+> ### * disc_score_dt
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: disc_score_dt
+> ### Title: Generalized Discrimination score
+> ### Aliases: disc_score_dt
+> 
+> ### ** Examples
+> 
+> disc_score_dt(year = 1999:2001,
++              obs = c(-1,0,0),
++              pB = c(0.5,0.3,0),
++              pN = c(0.3,0.3,0.7),
++              pA = c(0.2,0.4,0.3))
+[1] 1
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("disc_score_dt", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("download_chirps_monthly")
+> ### * download_chirps_monthly
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: download_chirps_monthly
+> ### Title: Download monthly CHIRPS-data
+> ### Aliases: download_chirps_monthly
+> 
+> ### ** Examples
+> 
+> if(interactive()){
++ download_chirps_monthly(years = 2020, months = 1)
++ }
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("download_chirps_monthly", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("download_chirps_prelim_aux")
+> ### * download_chirps_prelim_aux
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: download_chirps_prelim_aux
+> ### Title: Auxiliary function for downloading the preliminary CHIRPS
+> ###   monthly data
+> ### Aliases: download_chirps_prelim_aux
+> 
+> ### ** Examples
+> 
+> if(interactive()){
++ download_chirps_prelim_aux(years = 2023, months = 10)
++ }
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("download_chirps_prelim_aux", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("dt_to_netcdf")
+> ### * dt_to_netcdf
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: dt_to_netcdf
+> ### Title: Write a netcdf from a long data table
+> ### Aliases: dt_to_netcdf
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> example_dt = data.table(lon = 1:3, month = 4:6, prec = 7:9)
+> file_name = tempfile()
+> dt_to_netcdf(dt = example_dt, nc_out = file_name,
++              vars = "prec", units = "mm",
++              dim_vars = c("lon","month"), dim_var_units = c("degree longitude","month"))
+> 
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("dt_to_netcdf", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("fc_cols")
+> ### * fc_cols
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: fc_cols
+> ### Title: Forecast column names
+> ### Aliases: fc_cols
+> 
+> ### ** Examples
+> 
+> fc_cols()
+[1] "fc"            "forecast"      "pred"          "prediciton"   
+[5] "prec"          "precipitation"
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("fc_cols", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("get_mask")
+> ### * get_mask
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: get_mask
+> ### Title: Function to create a mask of dry regions from CHIRPS
+> ### Aliases: get_mask
+> 
+> ### ** Examples
+> 
+> if(interactive()) get_mask('MAM')
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("get_mask", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("get_quantiles")
+> ### * get_quantiles
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: get_quantiles
+> ### Title: Calculate quantiles from a data table
+> ### Aliases: get_quantiles
+> 
+> ### ** Examples
+> 
+> ## No test: 
+> get_quantiles(chirps_monthly)
+$dt
+        lat   lon month    q0.1    q0.2    q0.33    q0.67    q0.8    q0.9
+      <num> <num> <int>   <num>   <num>    <num>    <num>   <num>   <num>
+   1: -12.0  22.0    11 124.041 133.644 147.1800 167.2089 181.296 194.184
+   2: -11.5  22.0    11 131.436 137.052 150.0678 172.0122 184.404 195.819
+   3: -11.0  22.0    11 141.612 146.574 151.9665 173.7645 186.006 189.354
+   4: -10.5  22.0    11 143.415 159.084 163.0449 179.8209 181.422 188.403
+   5: -10.0  22.0    11 153.354 162.066 174.8472 197.1615 204.588 212.952
+  ---                                                                    
+6964:  21.0  51.5    12   7.410   7.410   7.4100   7.7745   7.860   7.899
+6965:  21.5  51.5    12   6.990   6.990   7.0200   7.1616   7.386   7.743
+6966:  22.0  51.5    12   6.360   6.360   6.3600   6.4800   6.600   6.600
+6967:  22.5  51.5    12   4.950   4.950   4.9800   6.0000   6.000   6.099
+6968:  23.0  51.5    12   3.990   3.990   4.1700   5.1345   5.940   5.946
+
+$quantiles
+[1] 0.10 0.20 0.33 0.67 0.80 0.90
+
+$group
+     year
+    <int>
+ 1:  1991
+ 2:  1992
+ 3:  1993
+ 4:  1994
+ 5:  1995
+ 6:  1996
+ 7:  1997
+ 8:  1998
+ 9:  1999
+10:  2000
+11:  2001
+12:  2002
+13:  2003
+14:  2004
+15:  2005
+16:  2006
+17:  2007
+18:  2008
+19:  2009
+20:  2010
+21:  2011
+22:  2012
+23:  2013
+24:  2014
+25:  2015
+26:  2016
+27:  2017
+28:  2018
+29:  2019
+30:  2020
+     year
+    <int>
+
+$data_col_name
+[1] "prec"
+
+$description
+NULL
+
+> ## End(No test)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("get_quantiles", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("get_terciles")
+> ### * get_terciles
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: get_terciles
+> ### Title: get terciles from a data table
+> ### Aliases: get_terciles
+> 
+> ### ** Examples
+> 
+> ## No test: 
+> # takes a few seconds:
+> get_terciles(chirps_monthly)
+$dt
+        lat   lon month    q0.33    q0.67
+      <num> <num> <int>    <num>    <num>
+   1: -12.0  22.0    11 147.1800 167.2089
+   2: -11.5  22.0    11 150.0678 172.0122
+   3: -11.0  22.0    11 151.9665 173.7645
+   4: -10.5  22.0    11 163.0449 179.8209
+   5: -10.0  22.0    11 174.8472 197.1615
+  ---                                    
+6964:  21.0  51.5    12   7.4100   7.7745
+6965:  21.5  51.5    12   7.0200   7.1616
+6966:  22.0  51.5    12   6.3600   6.4800
+6967:  22.5  51.5    12   4.9800   6.0000
+6968:  23.0  51.5    12   4.1700   5.1345
+
+$quantiles
+[1] 0.33 0.67
+
+$group
+     year
+    <int>
+ 1:  1991
+ 2:  1992
+ 3:  1993
+ 4:  1994
+ 5:  1995
+ 6:  1996
+ 7:  1997
+ 8:  1998
+ 9:  1999
+10:  2000
+11:  2001
+12:  2002
+13:  2003
+14:  2004
+15:  2005
+16:  2006
+17:  2007
+18:  2008
+19:  2009
+20:  2010
+21:  2011
+22:  2012
+23:  2013
+24:  2014
+25:  2015
+26:  2016
+27:  2017
+28:  2018
+29:  2019
+30:  2020
+     year
+    <int>
+
+$data_col_name
+[1] "prec"
+
+$description
+NULL
+
+> ## End(No test)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("get_terciles", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("ggplot_dt")
+> ### * ggplot_dt
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: ggplot_dt
+> ### Title: plotting function for spatial data
+> ### Aliases: ggplot_dt
+> 
+> ### ** Examples
+> 
+> ex_dt = chirps_monthly[lat <0 & month == 12 & year == 2020]
+> pp = ggplot_dt(ex_dt)
+> if(interactive()) plot(pp)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("ggplot_dt", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("gha_plot")
+> ### * gha_plot
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: gha_plot
+> ### Title: Plotting function with different map for Greater Horn of Africa
+> ### Aliases: gha_plot ggplot_dt_shf ggplot_dt_gha_map
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = chirps_monthly[lon %between% c(30,40) & lat < 0 & month == 11 & year == 2020]
+> pp = gha_plot(dt)
+> if(interactive()) plot(pp)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("gha_plot", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("grid_info")
+> ### * grid_info
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: grid_info
+> ### Title: Retrieve spatial grid information from a data table
+> ### Aliases: grid_info
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> 
+>  dt = data.table(lon = runif(10), lat = runif(10))
+>  grid_info(dt)
+Warning in set_spatial_grid(dt) :
+  Grid coordinates have been rounded to 5 digits
+Spatial grid information:
+grid columns: lon, lat
+x-coordinate: min = 0.06179, max = 0.94468, number of unique values = 10
+y-coordinate: min = 0.17656, max = 0.99191, number of unique values = 10
+The grid is not regular
+
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("grid_info", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("load_chirps")
+> ### * load_chirps
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: load_chirps
+> ### Title: Function for loading CHIRPS (monthly) data.
+> ### Aliases: load_chirps
+> 
+> ### ** Examples
+> 
+> if(interactive()){
++ load_chirps()
++ }
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("load_chirps", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("lt_cols")
+> ### * lt_cols
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: lt_cols
+> ### Title: Data table column names that are recognized as leadtime
+> ### Aliases: lt_cols
+> 
+> ### ** Examples
+> 
+> lt_cols()
+[1] "leadtime"  "lead_time"
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("lt_cols", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("netcdf_to_dt")
+> ### * netcdf_to_dt
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: netcdf_to_dt
+> ### Title: function for converting netcdfs to long data tables.
+> ### Aliases: netcdf_to_dt
+> 
+> ### ** Examples
+> 
+> # filename of example-netcdf file:
+> fn = system.file("extdata", "example.nc", package="SeaVal")
+> 
+> dt = netcdf_to_dt(fn)
+File /usr/local/google/home/chiricom/git/SeaVal/SeaVal.Rcheck/SeaVal/extdata/example.nc (NC_FORMAT_CLASSIC):
+
+     1 variables (excluding dimension variables):
+        float prec[lon,month]   
+            units: mm
+            _FillValue: NaN
+
+     2 dimensions:
+        lon  Size:2 
+            units: degree longitude
+            long_name: lon
+        month  Size:2 
+            units: month
+            long_name: month
+> print(dt)
+     lon month      prec
+   <int> <int>     <num>
+1:     1     4  5.345727
+2:     2     4 14.930983
+3:     1     5  6.244535
+4:     2     5  3.540867
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("netcdf_to_dt", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("obs_cols")
+> ### * obs_cols
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: obs_cols
+> ### Title: Observation column names
+> ### Aliases: obs_cols
+> 
+> ### ** Examples
+> 
+> obs_cols()
+[1] "obs"           "observation"   "prec"          "precipitation"
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("obs_cols", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("obs_dimvars")
+> ### * obs_dimvars
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: obs_dimvars
+> ### Title: Auxiliary function returning observation dimvars.
+> ### Aliases: obs_dimvars
+> 
+> ### ** Examples
+> 
+> obs_dimvars
+function (dt = NULL) 
+{
+    options = sort(c(space_dimvars(), time_dimvars()))
+    if (is.null(dt)) {
+        return(options)
+    }
+    else {
+        return(intersect(options, names(dt)))
+    }
+}
+<bytecode: 0x5610afa1b430>
+<environment: namespace:SeaVal>
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("obs_dimvars", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("profit_graph")
+> ### * profit_graph
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: profit_graph
+> ### Title: (Accumulative) profit graphs
+> ### Aliases: profit_graph
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 lon = 1:3)
+> print(dt)
+   below normal above tc_cat   lon
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> p1 = profit_graph(dt)
+> p2 = profit_graph(dt,accumulative = FALSE)
+> 
+> if(interactive()){
++ plot(p1)
++ plot(p2)
++ }
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("profit_graph", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("rel_diag")
+> ### * rel_diag
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: rel_diag
+> ### Title: Reliability Diagrams for tercile forecasts
+> ### Aliases: rel_diag
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> ## No test: 
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 lon = 1:3)
+> print(dt)
+   below normal above tc_cat   lon
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> pp = rel_diag(dt)
+Warning in rel_diag_vec(rps1, obs1) :
+  On average you have only 1 observations per category. Consider coarser discretization.
+Warning in rel_diag_vec(rps2, obs2) :
+  On average you have only 1.5 observations per category. Consider coarser discretization.
+Warning in rel_diag_vec(rps3, obs3) :
+  On average you have only 1 observations per category. Consider coarser discretization.
+Warning in rel_diag_vec(rps4, obs4) :
+  On average you have only 1.5 observations per category. Consider coarser discretization.
+> if(interactive()) plot(pp)
+> ## End(No test)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("rel_diag", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("rel_diag_vec")
+> ### * rel_diag_vec
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: rel_diag_vec
+> ### Title: Reliability diagram from vectors of probabilities and
+> ###   observations
+> ### Aliases: rel_diag_vec
+> 
+> ### ** Examples
+> 
+> discrete_probs = seq(0,1,length.out = 5)
+> obs = c(FALSE,FALSE,TRUE,TRUE,TRUE)
+> pp = rel_diag_vec(discrete_probs,obs)
+Warning in rel_diag_vec(discrete_probs, obs) :
+  On average you have only 1 observations per category. Consider coarser discretization.
+> if(interactive()) plot(pp)
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("rel_diag_vec", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("restrict_to_GHA")
+> ### * restrict_to_GHA
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: restrict_to_GHA
+> ### Title: restricts data to the Greater Horn of Africa
+> ### Aliases: restrict_to_GHA restrict_to_confer_region
+> 
+> ### ** Examples
+> 
+> ex_dt = chirps_monthly[lat < 0 & month == 11 & year == 2020]
+> dt = restrict_to_GHA(ex_dt)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("restrict_to_GHA", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("restrict_to_country")
+> ### * restrict_to_country
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: restrict_to_country
+> ### Title: restricts data to a specified country
+> ### Aliases: restrict_to_country
+> 
+> ### ** Examples
+> 
+> # example data:
+> ex_dt = chirps_monthly[lat < 0 & month == 11 & year == 2020]
+> dt = restrict_to_country(ex_dt,'Kenya')
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("restrict_to_country", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("roc_curve_vec")
+> ### * roc_curve_vec
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: roc_curve_vec
+> ### Title: ROC curves
+> ### Aliases: roc_curve_vec
+> 
+> ### ** Examples
+> 
+> probs = seq(0,1,length.out = 5)
+> obs = c(FALSE,FALSE,TRUE,FALSE,TRUE)
+> pp = roc_curve_vec(probs,obs)
+> if(interactive()) plot(pp)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("roc_curve_vec", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("roc_score_vec")
+> ### * roc_score_vec
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: roc_score_vec
+> ### Title: ROC score (AUC)
+> ### Aliases: roc_score_vec
+> 
+> ### ** Examples
+> 
+> roc_score_vec(probs = c(0.1,0.6,0.3,0.4),
++              obs = c(FALSE,TRUE,TRUE,FALSE))
+[1] 0.75
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("roc_score_vec", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("round_probs")
+> ### * round_probs
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: round_probs
+> ### Title: auxiliary function for rounding probabilities
+> ### Aliases: round_probs
+> 
+> ### ** Examples
+> 
+> round_probs(c(0.001,0.7423))
+[1] 0.00 0.75
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("round_probs", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("set_spatial_grid")
+> ### * set_spatial_grid
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: set_spatial_grid
+> ### Title: Set Spatial Grid Attributes to a Data Table
+> ### Aliases: set_spatial_grid
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(lon = 1:4, lat = rep(1:2,each = 2), some_data = runif(4))
+> print(dt)
+     lon   lat some_data
+   <int> <int>     <num>
+1:     1     1 0.2655087
+2:     2     1 0.3721239
+3:     3     2 0.5728534
+4:     4     2 0.9082078
+> attr(dt,'grid')
+NULL
+> 
+> set_spatial_grid(dt)
+> attr(dt,'grid')
+$coor_cns
+[1] "lon" "lat"
+
+$x
+[1] 1 2 3 4
+
+$y
+[1] 1 2
+
+$regular
+[1] TRUE
+
+$dx
+[1] 1
+
+$dy
+[1] 1
+
+$complete
+[1] FALSE
+
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("set_spatial_grid", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("space_dimvars")
+> ### * space_dimvars
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: space_dimvars
+> ### Title: Auxiliary function
+> ### Aliases: space_dimvars
+> 
+> ### ** Examples
+> 
+> space_dimvars()
+[1] "lat" "Lat" "lon" "Lon" "X"   "Y"  
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("space_dimvars", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("tc_cols")
+> ### * tc_cols
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: tc_cols
+> ### Title: Tercile column names
+> ### Aliases: tc_cols
+> 
+> ### ** Examples
+> 
+> tc_cols()
+[1] "tercile_cat"      "tercile_category" "terc_cat"         "tc_cat"          
+[5] "tc_category"     
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("tc_cols", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("tendency_diag")
+> ### * tendency_diag
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: tendency_diag
+> ### Title: Tendency diagram from a data table containing tercile forecasts.
+> ### Aliases: tendency_diag
+> 
+> ### ** Examples
+> 
+> library(data.table)
+
+Attaching package: ‘data.table’
+
+The following object is masked from ‘package:base’:
+
+    %notin%
+
+> dt = data.table(below = c(0.5,0.3,0),
++                 normal = c(0.3,0.3,0.7),
++                 above = c(0.2,0.4,0.3),
++                 tc_cat = c(-1,0,0),
++                 lon = 1:3)
+> print(dt)
+   below normal above tc_cat   lon
+   <num>  <num> <num>  <num> <int>
+1:   0.5    0.3   0.2     -1     1
+2:   0.3    0.3   0.4      0     2
+3:   0.0    0.7   0.3      0     3
+> pp = tendency_diag(dt)
+> if(interactive()) plot(pp)
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("tendency_diag", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+
+detaching ‘package:data.table’
+
+> nameEx("tercile_plot")
+> ### * tercile_plot
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: tercile_plot
+> ### Title: Function for plotting terciles
+> ### Aliases: tercile_plot
+> 
+> ### ** Examples
+> 
+> dt = chirps_monthly[month == 12 & lat <0 & year == 2018]
+> p = tercile_plot(dt = dt)
+> if(interactive()) plot(p)
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("tercile_plot", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("tfc_from_efc")
+> ### * tfc_from_efc
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: tfc_from_efc
+> ### Title: Get tercile probability forecast from ensemble forecasts
+> ### Aliases: tfc_from_efc
+> 
+> ### ** Examples
+> 
+> test_dt = ecmwf_monthly[lat < 0 & month == 11]
+> tfc = tfc_from_efc(test_dt)
+> 
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("tfc_from_efc", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("tfc_gha_plot")
+> ### * tfc_gha_plot
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: tfc_gha_plot
+> ### Title: Plotting function with different map for Greater Horn of Africa
+> ### Aliases: tfc_gha_plot
+> 
+> ### ** Examples
+> 
+> dt = tfc_from_efc(ecmwf_monthly[month == 11 & lat < 0])
+> pp = tfc_gha_plot(dt[year == 2018], expand.y = c(0.5,0.5))
+> if(interactive()) plot(pp)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("tfc_gha_plot", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("tfc_plot")
+> ### * tfc_plot
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: tfc_plot
+> ### Title: plotting function for tercile forecasts
+> ### Aliases: tfc_plot
+> 
+> ### ** Examples
+> 
+> #dt = tfc_from_efc(ecmwf_monthly[month == 11 & lat < 0])
+> #pp = tfc_plot(dt[year == 2018])
+> #if(interactive()) plot(pp)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("tfc_plot", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("time_dimvars")
+> ### * time_dimvars
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: time_dimvars
+> ### Title: Auxiliary function
+> ### Aliases: time_dimvars
+> 
+> ### ** Examples
+> 
+> time_dimvars()
+[1] "month"  "season" "T"      "time"   "year"  
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("time_dimvars", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("upscale_chirps")
+> ### * upscale_chirps
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: upscale_chirps
+> ### Title: Upscales monthly CHIRPS data to a coarser grid
+> ### Aliases: upscale_chirps
+> 
+> ### ** Examples
+> 
+> if(interactive()){
++ upscale_chirps()
++ }
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("upscale_chirps", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("ver_map")
+> ### * ver_map
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: ver_map
+> ### Title: Plot a verification map of percentiles
+> ### Aliases: ver_map
+> 
+> ### ** Examples
+> 
+> ## No test: 
+> # takes some time:
+> pp = ver_map(chirps_monthly[month == 11],yy = 2018)
+> if(interactive()) plot(pp)
+> ## End(No test)
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("ver_map", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> cleanEx()
+> nameEx("ver_map_chirps")
+> ### * ver_map_chirps
+> 
+> flush(stderr()); flush(stdout())
+> 
+> base::assign(".ptime", proc.time(), pos = "CheckExEnv")
+> ### Name: ver_map_chirps
+> ### Title: Plot a verification map of percentiles based on precomputed
+> ###   CHIRPS quantiles.
+> ### Aliases: ver_map_chirps
+> 
+> ### ** Examples
+> 
+> ## No test: 
+>  # takes a while:
+> if(interactive()) ver_map_chirps(mm = 12,yy = 2022)
+> ## End(No test)
+> 
+> 
+> 
+> 
+> base::assign(".dptime", (proc.time() - get(".ptime", pos = "CheckExEnv")), pos = "CheckExEnv")
+> base::cat("ver_map_chirps", base::get(".format_ptime", pos = 'CheckExEnv')(get(".dptime", pos = "CheckExEnv")), "\n", file=base::get(".ExTimings", pos = 'CheckExEnv'), append=TRUE, sep="\t")
+> ### * <FOOTER>
+> ###
+> cleanEx()
+> options(digits = 7L)
+> base::cat("Time elapsed: ", proc.time() - base::get("ptime", pos = 'CheckExEnv'),"\n")
+Time elapsed:  100.838 3.522 27.055 0 0 
+> grDevices::dev.off()
+null device 
+          1 
+> ###
+> ### Local variables: ***
+> ### mode: outline-minor ***
+> ### outline-regexp: "\\(> \\)?### [*]+" ***
+> ### End: ***
+> quit('no')

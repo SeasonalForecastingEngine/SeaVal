@@ -45,7 +45,6 @@ The function converts netcdfs into long data.tables.
 Be aware that the data table can be much larger in memory, especially if you have many dimension variables.
 }
 \examples{
-library(data.table)
 # filename of example-netcdf file:
 fn = system.file("extdata", "example.nc", package="SeaVal")
 
