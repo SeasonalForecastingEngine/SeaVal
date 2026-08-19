@@ -18,6 +18,7 @@ If they are, the function returns the smallest \emph{regular complete grid} incl
 See \code{\link{set_spatial_grid}} for more information.
 }
 \examples{
+library(data.table)
   dt = data.table(lon = c(1, 2, 3), lat = c(1, 2, 3))
   completed_grid = complete_regular_grid(dt)
   print(completed_grid)

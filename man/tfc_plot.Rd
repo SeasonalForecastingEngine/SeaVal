@@ -39,7 +39,7 @@ tfc_plot(
 
 \item{cs_names}{Character vector of length three giving the legend titles for the below-, normal-, and above category.}
 
-\item{oob}{Behavior for data above \code{r_max}. Passed to \code{\link[ggplot2:scale_colour_continuous]{ggplot2::scale_fill_continuous()}} if \code{discrete_cs == FALSE} or else to \code{\link[ggplot2:scale_steps]{ggplot2::scale_fill_steps()}}.}
+\item{oob}{Behavior for data above \code{r_max}. Passed to \code{\link[ggplot2:scale_fill_continuous]{ggplot2::scale_fill_continuous()}} if \code{discrete_cs == FALSE} or else to \code{\link[ggplot2:scale_fill_steps]{ggplot2::scale_fill_steps()}}.}
 
 \item{guide_barwidth, guide_barheight}{value to specify the width and height of the color guide. Are flipped if \code{legend_horizontal} is \code{TRUE}. Use \code{units(...,"npc")} to make it work across all output devices.}
 

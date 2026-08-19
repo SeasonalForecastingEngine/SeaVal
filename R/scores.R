@@ -37,6 +37,7 @@
 #'@return A data table with the scores
 #'
 #'@examples
+#' library(data.table)
 #' dt = data.table(fc = 1:4,obs = c(4,4,7,7),member = c(1,2,1,2),year = c(1999,1999,2000,2000))
 #' CPA(dt,f = 'fc')
 #' @export
@@ -92,6 +93,7 @@ CPA = function(dt, f, o = 'obs',
 #'@return A data table with the scores
 #'
 #'@examples
+#' library(data.table)
 #' dt = data.table(fc = 1:4,obs = c(4,4,7,7),member = c(1,2,1,2),year = c(1999,1999,2000,2000))
 #' CRPS(dt,f = 'fc')
 #'
@@ -171,6 +173,7 @@ crps_aux_esc = function(y,dat)
 #'@return A data table with the scores
 #'
 #'@examples
+#' library(data.table)
 #' dt = data.table(fc = 1:4,obs = c(4,4,7,7),member = c(1,2,1,2),year = c(1999,1999,2000,2000))
 #' CRPSS(dt,f = 'fc')
 #'
@@ -237,6 +240,7 @@ CRPSS = function(dt,f,
 #'@return A data table with the scores
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(fc = 1:4,obs = c(4,4,7,7),member = c(1,2,1,2),year = c(1999,1999,2000,2000))
 #' MSE(dt,f = 'fc')
 #' @export
@@ -291,6 +295,7 @@ MSE = function(dt,
 #'@return A data table with the scores
 #'
 #'@examples
+#' library(data.table)
 #' dt = data.table(fc = 1:4,obs = c(4,4,7,7),member = c(1,2,1,2),year = c(1999,1999,2000,2000))
 #' MSES(dt,f = 'fc')
 #'
@@ -360,6 +365,7 @@ MSES = function(dt,f,
 #'@return A data table with the scores
 #'
 #'@examples
+#' library(data.table)
 #' dt = data.table(fc = 1:4,obs = c(4,4,7,7),member = c(1,2,1,2),year = c(1999,1999,2000,2000))
 #' PCC(dt,f = 'fc')
 #'
@@ -424,6 +430,7 @@ PCC = function(dt, f,
 #'@return A data table with the scores
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -481,6 +488,7 @@ HS = function(dt,f = c('below','normal','above'),
 #'@return A data table with the scores
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -531,6 +539,7 @@ HSS = function(dt,f = c('below','normal','above'),
 #'@return A data table with the scores
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -588,6 +597,7 @@ indicator_times_value_aux = function(indicator,value)
 #'@return A data table with the scores
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -637,6 +647,7 @@ IGS = function(dt,f = c('below','normal','above'),
 #'@return A data table with the scores
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -685,6 +696,7 @@ IGSS = function(dt,f = c('below','normal','above'),
 #'@return A data table with the scores
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -730,6 +742,7 @@ MB = function(dt,f = c('below','normal','above'),
 #'@return A data table with the scores
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -809,6 +822,7 @@ roc_score_vec = function(probs,obs)
 #'@return A data table with the scores
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -922,6 +936,7 @@ disc_score_dt = function(year,obs,pB,pN,pA)
 #'@return A data table with the scores
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -966,6 +981,7 @@ DISS = function(dt,f = c('below','normal','above'),
 #'@return A data table with the scores
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -1010,6 +1026,7 @@ RPS = function(dt,f = c('below','normal','above'),
 #'@return A data table with the scores
 #'
 #'  @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -1069,6 +1086,7 @@ RPSS = function(dt,f = c('below','normal','above'),
 #'@return A data table with the scores
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -1168,6 +1186,7 @@ RES = function(dt,bins=c(0.30,0.35001),f = c('below','normal','above'),
 #'@return A data table with the scores
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -1270,6 +1289,7 @@ REL = function(dt,bins=c(0.30,0.35001),f = c('below','normal','above'),
 #'@return A data table with the scores
 #'
 #'  @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),

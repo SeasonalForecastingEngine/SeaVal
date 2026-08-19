@@ -270,7 +270,7 @@ climatology_threshold_exceedence = function(obs_dt,
 #' Combine two data tables
 #'
 #' @description Function for combining two data tables, e.g. with predictions and observations.
-#' This is a user-friendly wrapper for \code{\link[data.table]{merge}}. It guesses the columns to merge by (the dimension variables
+#' This is a user-friendly wrapper for \code{\link[data.table:merge]{merge}}. It guesses the columns to merge by (the dimension variables
 #' contained in both data tables) and adds some warnings when merges are attempted that are likely not correctly specified by the user.
 #'
 #' @param dt1 first data table
@@ -280,6 +280,7 @@ climatology_threshold_exceedence = function(obs_dt,
 #'@return The merged data table
 #'
 #'@examples
+#' library(data.table)
 #'# merge ECMWF-forecasts and CHIRPS observations:
 #'dt = ecmwf_monthly[month == 11]
 #'setnames(dt,'prec','forecast') # forecasts and observations both have a column 'prec'
@@ -320,6 +321,7 @@ If this is meant to be a dimension variable, use data.table::merge instead. Else
 #' @return data table with two new columns 'month' and 'year', the timecol is deleted.
 #'
 #'@examples
+#' library(data.table)
 #'dt = MSD_to_YM(data.table(time = 0:12))
 #' @export
 #' @importFrom data.table as.data.table

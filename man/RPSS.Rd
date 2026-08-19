@@ -32,6 +32,7 @@ Default is to group by all instances of month, season, lon, lat, system and lead
 A data table with the scores
 
 @examples
+library(data.table)
 dt = data.table(below = c(0.5,0.3,0),
 normal = c(0.3,0.3,0.7),
 above = c(0.2,0.4,0.3),

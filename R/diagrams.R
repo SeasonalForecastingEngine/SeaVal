@@ -78,6 +78,7 @@ create_diagram_by_level = function(FUN,by,dt,...)
 #' @return A list of gg objects which can be plotted by ggpubr::ggarrange (for example)
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -263,6 +264,7 @@ rel_diag_vec = function(discrete_probs, obs, slope_only = FALSE)
 #'
 #'
 #' @examples
+#' library(data.table)
 #' \donttest{
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
@@ -480,6 +482,7 @@ roc_curve_vec = function(probs,obs,interpolate = TRUE)
 #' @return A list of gg objects which can be plotted by \code{ggpubr::ggarrange} (for example)
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),
@@ -596,6 +599,7 @@ ROC_curve = function(dt,
 #' @return If by == NULL a gg object, otherwise a list of gg objects that can be plotted by ggpubr::ggarrange (for example)
 #'
 #' @examples
+#' library(data.table)
 #' dt = data.table(below = c(0.5,0.3,0),
 #'                 normal = c(0.3,0.3,0.7),
 #'                 above = c(0.2,0.4,0.3),

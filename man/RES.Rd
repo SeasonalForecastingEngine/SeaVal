@@ -44,6 +44,7 @@ also the sum of the scores.
 Values close to 0 means low resolution. Higher values mean higher resolution.
 }
 \examples{
+library(data.table)
 dt = data.table(below = c(0.5,0.3,0),
                 normal = c(0.3,0.3,0.7),
                 above = c(0.2,0.4,0.3),

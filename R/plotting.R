@@ -84,8 +84,6 @@ modify_dt_map_plotting = function(dt, data_col){
 #' (and subsets to the first level if there are several, e.g. to the first year and month (by appearance in `dt`) if `dt` contains data for several years and months).
 #'
 #' @return a ggplot object.
-#'
-#' @import data.table
 #' @import ggplot2
 #'
 #' @examples
@@ -316,6 +314,7 @@ ggplot_dt = function(dt,
 #' @param ...,expand.x,expand.y passed to \code{\link{ggplot_dt}}
 #'
 #'@examples
+#' library(data.table)
 #'dt = chirps_monthly[lon %between% c(30,40) & lat < 0 & month == 11 & year == 2020]
 #'pp = gha_plot(dt)
 #'if(interactive()) plot(pp)
@@ -478,8 +477,7 @@ tercile_plot = function(dt,
 #' (and subsets to the first level if there are several, e.g. to the first year and month (by appearance in `dt`) if `dt` contains data for several years and months).
 #'
 #' @return a ggplot object.
-#'
-#' @import data.table
+
 #'
 #' @examples
 #' #dt = tfc_from_efc(ecmwf_monthly[month == 11 & lat < 0])
